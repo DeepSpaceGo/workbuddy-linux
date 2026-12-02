@@ -39,7 +39,30 @@ Install the build tools on Debian/Ubuntu:
 sudo apt install p7zip-full curl unzip tar xz-utils
 ```
 
-## Build
+## Install from a prebuilt release
+
+If a release archive is available on the
+[Releases](https://github.com/DeepSpaceGo/workbuddy-linux/releases) page:
+
+```bash
+tar -xf workbuddy-linux-5.11.7-x86_64.tar.zst
+./run.sh
+```
+
+> A release archive contains Tencent's WorkBuddy binaries. If you prefer not to
+> rely on redistributed binaries, build from the official installer instead.
+
+## One-command build
+
+`bootstrap.sh` resolves the latest official Windows installer through the
+WorkBuddy update API, verifies its SHA-256, downloads it, and builds everything:
+
+```bash
+chmod +x bootstrap.sh build.sh run.sh install.sh
+./bootstrap.sh
+```
+
+## Build from the installer manually
 
 1. Download the Windows installer from the official WorkBuddy website and place
    it in this directory (or anywhere you like).
@@ -176,11 +199,30 @@ rm -f ~/.local/share/applications/workbuddy.desktop
 rm -rf ~/.workbuddy-ai
 ```
 
+## Publishing a release
+
+Maintainers can package a built app and attach it to a GitHub Release:
+
+```bash
+./build.sh <installer.exe>
+./release.sh
+gh release create v5.11.7 workbuddy-linux-5.11.7-x86_64.tar.zst \
+  workbuddy-linux-5.11.7-x86_64.tar.zst.sha256 \
+  --title "WorkBuddy 5.11.7 for Linux" \
+  --notes "Unofficial Linux build. See README for details."
+```
+
+`release.sh` uses zstd if available, otherwise xz.
+
+> Publishing a release archive redistributes Tencent's WorkBuddy binaries and
+> may violate the upstream license. Do this only if you accept that risk.
+
 ## Legal
 
 WorkBuddy, CodeBuddy, and related marks are trademarks of Tencent. This
-repository contains only build scripts and documentation (MIT licensed). It
-does not distribute the WorkBuddy application, the Windows installer, or any
-Tencent binaries. You are responsible for obtaining the installer lawfully and
-for complying with the applicable license terms. This project is provided "as
-is", without warranty of any kind.
+repository itself contains only build scripts and documentation (MIT licensed).
+It does not include the WorkBuddy application, the Windows installer, or any
+Tencent binaries. Release archives, if published by maintainers, are a separate
+matter and may redistribute Tencent binaries. You are responsible for obtaining
+the installer lawfully and for complying with the applicable license terms. This
+project is provided "as is", without warranty of any kind.
