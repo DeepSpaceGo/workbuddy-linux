@@ -1,5 +1,6 @@
 # Build artifacts
 .build/
+.appimage/
 .cache/
 dist/
 
@@ -7,6 +8,8 @@ dist/
 workbuddy-linux-*.tar.zst
 workbuddy-linux-*.tar.xz
 workbuddy-linux-*.sha256
+WorkBuddy-*.AppImage
+WorkBuddy-*.AppImage.sha256
 
 # Downloaded installers and archives
 *.exe

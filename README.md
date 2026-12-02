@@ -49,6 +49,13 @@ tar -xf workbuddy-linux-5.11.7-x86_64.tar.zst
 ./run.sh
 ```
 
+Or, if a `.AppImage` is attached to the release:
+
+```bash
+chmod +x WorkBuddy-5.11.7-x86_64.AppImage
+./WorkBuddy-5.11.7-x86_64.AppImage
+```
+
 > A release archive contains Tencent's WorkBuddy binaries. If you prefer not to
 > rely on redistributed binaries, build from the official installer instead.
 
@@ -102,6 +109,18 @@ The app stores its data in `~/.workbuddy-ai` (same as the official builds).
 
 This writes `~/.local/share/applications/workbuddy.desktop` so WorkBuddy appears
 in your application menu.
+
+## Build an AppImage
+
+```bash
+./make-appimage.sh
+# -> WorkBuddy-5.11.7-x86_64.AppImage
+```
+
+The AppImage bundles everything (including the Node and Python runtimes) into a
+single file and passes `--no-sandbox` to Chromium via its `AppRun`. If FUSE is
+not available on the target machine, run it with
+`--appimage-extract-and-run`.
 
 ## How it works
 
@@ -205,9 +224,13 @@ Maintainers can package a built app and attach it to a GitHub Release:
 
 ```bash
 ./build.sh <installer.exe>
-./release.sh
-gh release create v5.11.7 workbuddy-linux-5.11.7-x86_64.tar.zst \
+./release.sh          # tar.zst
+./make-appimage.sh    # AppImage
+gh release create v5.11.7 \
+  workbuddy-linux-5.11.7-x86_64.tar.zst \
   workbuddy-linux-5.11.7-x86_64.tar.zst.sha256 \
+  WorkBuddy-5.11.7-x86_64.AppImage \
+  WorkBuddy-5.11.7-x86_64.AppImage.sha256 \
   --title "WorkBuddy 5.11.7 for Linux" \
   --notes "Unofficial Linux build. See README for details."
 ```
