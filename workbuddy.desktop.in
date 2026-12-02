@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=WorkBuddy
+Comment=WorkBuddy AI Agent Desktop Application (unofficial Linux build)
+Exec=@ROOT@/run.sh %U
+Icon=@ROOT@/dist/resources/app.asar.unpacked/resources/icon.png
+Terminal=false
+Categories=Development;Utility;
+StartupWMClass=workbuddy

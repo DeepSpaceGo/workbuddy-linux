@@ -1,0 +1,17 @@
+# Build artifacts
+.build/
+dist/
+
+# Downloaded installers and archives
+*.exe
+*.zip
+*.7z
+*.tar.gz
+*.tar.xz
+*.tgz
+
+# Editors / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
